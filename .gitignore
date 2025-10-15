@@ -1,0 +1,14 @@
+# Ambientes virtuais
+venv/
+.venv/
+env/
+
+# Arquivos de Python
+__pycache__/
+*.pyc
+
+# Arquivos de Banco de Dados
+db.sqlite3
+
+# Configurações do ambiente de desenvolvimento
+.vscode/
