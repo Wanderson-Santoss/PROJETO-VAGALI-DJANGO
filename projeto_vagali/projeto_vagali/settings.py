@@ -1,3 +1,5 @@
+# projeto_vagali/projeto_vagali/settings.py
+
 """
 Django settings for projeto_vagali project.
 
@@ -38,9 +40,9 @@ INSTALLED_APPS = [
     'django.contrib.messages',
     'django.contrib.staticfiles',
 
-    'vagali.apps.VagaliConfig',      #pasta vagali
+    'vagali.apps.VagaliConfig',       #pasta vagali
     'rest_framework',
-    'rest_framework.authtoken',               #importa o caminho do Rest
+    'rest_framework.authtoken',             #importa o caminho do Rest
 ]
 
 MIDDLEWARE = [
@@ -124,3 +126,20 @@ STATIC_URL = 'static/'
 # https://docs.djangoproject.com/en/5.2/ref/settings/#default-auto-field
 
 DEFAULT_AUTO_FIELD = 'django.db.models.BigAutoField'
+
+
+# ===============================================
+# CONFIGURAÇÃO DO DJANGO REST FRAMEWORK (DRF)
+# ESSENCIAL PARA AUTENTICAÇÃO COM TOKEN
+# ===============================================
+
+REST_FRAMEWORK = {
+    'DEFAULT_AUTHENTICATION_CLASSES': [
+        # Garante que o Django tenta ler o 'Authorization: Token xxx'
+        'rest_framework.authentication.TokenAuthentication', 
+    ],
+    'DEFAULT_PERMISSION_CLASSES': [
+        # Define a permissão padrão para Views que não especificarem
+        'rest_framework.permissions.IsAuthenticatedOrReadOnly', 
+    ]
+}
